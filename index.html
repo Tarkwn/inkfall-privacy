@@ -15,7 +15,7 @@
 <body>
 
 <h1>Inkfall — Privacy Policy</h1>
-<p class="muted">Last updated: 17 November 2026</p>
+<p class="muted">Last updated: 8 December 2026</p>
 
 <p>This privacy policy explains how the mobile game <strong>Inkfall</strong> handles user data.
 By using the app you agree to this policy.</p>
@@ -33,11 +33,15 @@ servers of our own that store your progress.</p>
   for the in-game store, when it was opened, which offers it showed, and when a purchase was started, completed,
   cancelled or failed, together with the product and the result of its receipt check; and whether cloud save
   sign-in and syncing worked.</li>
+  <li><strong>Progress summary:</strong> a short summary of your account, kept up to date as you play: how many
+  runs you have played and your best run time (both as ranges), how many characters you have unlocked, your preferred
+  combat mode and aiming setting, and whether you own the Supporter Pack or the Winter Holiday Pack or have made any
+  purchase. It is used to compare how different groups of players use the game.</li>
   <li><strong>Purchase history:</strong> which product you bought, its price and currency, and the Google Play order
   ID kept in your save (see <em>In-App Purchases</em> below).</li>
   <li><strong>Device and app identifiers:</strong> the Firebase app instance ID and installation ID, the
-  device's advertising ID (used by our ad partners, see below), and, only if you play online co-op, an anonymous
-  Unity player ID.</li>
+  device's advertising ID (used by our ad partners, see below), a random online-status ID created by the game
+  (see Firebase Realtime Database below), and, only if you play online co-op, an anonymous Unity player ID.</li>
   <li><strong>Device and diagnostic information:</strong> device model, operating system version, language, and app
   version, and technical performance and error data collected by the ad SDK.</li>
   <li><strong>Approximate location:</strong> country or region, estimated from your IP address or SIM.</li>
@@ -109,8 +113,11 @@ online co-op, none of this happens.</p>
   how runs go, how reward ads and the store are used, and purchase revenue, to help us improve the game.</li>
   <li><strong>Firebase Remote Config</strong> — delivers game configuration, such as update notices, which reward
   offers, store and co-op features are switched on, and their limits.</li>
-  <li><strong>Firebase Realtime Database</strong> — keeps the worldwide count of defeated zombies shown in the game.
-  The game sends only the number of zombies defeated, with no identifier.</li>
+  <li><strong>Firebase Realtime Database</strong> — keeps the worldwide count of defeated zombies shown in the game,
+  for which the game sends only the number of zombies defeated, with no identifier; and counts how many people are
+  playing right now. For that count, while the game is open it sends a random ID created on your device (not linked
+  to your name, Google account or advertising ID) with the time it was last seen, about once a minute. The count is
+  seen only by us, not by other players.</li>
   <li><strong>Google Play Billing</strong> — processes in-app purchases, as described above.</li>
   <li><strong>Google Play Games Services</strong> — sign-in and Saved Games for cloud save, as described above.</li>
   <li><strong>Unity Gaming Services</strong> (Authentication, Multiplayer Services, Relay) — online co-op rooms, as
@@ -136,7 +143,7 @@ under 13.</p>
 <p>Game data stored on your device is removed when you uninstall the app or clear its data. The cloud save copy stays
 in your Play Games account until you delete it there. Analytics data is processed under Google's security standards
 and kept only as long as needed for the purposes above (Google Analytics' default retention). Purchase records are
-kept by Google Play under its own policies. Co-op room data is removed when the room closes; Unity and our ad
+kept by Google Play under its own policies. The online-status entry is deleted automatically once you stop playing, normally within a few minutes. Co-op room data is removed when the room closes; Unity and our ad
 partners keep data under their own policies linked above.</p>
 
 <h2>Your Rights</h2>
